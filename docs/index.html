@@ -1,25 +1,540 @@
 <!DOCTYPE html>
-<html lang="zh"><head>
+<html lang="zh">
+<head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
-<meta http-equiv="refresh" content="60">
-<title>爆款雷达 · 还在加载</title>
+<title>房Dai笔记本</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-  body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
-       background:#0a0d13;color:#e8e8ea;text-align:center;padding:24px;
-       font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif}
-  .spin{width:34px;height:34px;margin:0 auto 26px;border:3px solid #2a2f3a;
-        border-top-color:#ff785a;border-radius:50%;animation:s 1s linear infinite}
-  @keyframes s{to{transform:rotate(360deg)}}
-  h1{font-size:23px;margin:0 0 14px;font-weight:600}
-  p{margin:8px 0;color:#9a9aa2;font-size:15px;line-height:1.75}
-  .hint{margin-top:30px;font-size:13.5px;color:#6e6e78}
-  @media(prefers-reduced-motion:reduce){.spin{animation:none}}
-</style></head><body><div>
-  <div class="spin"></div>
-  <h1>你的页面还在加载中,请稍等</h1>
-  <p>第一次大约需要 20-60 分钟。</p>
-  <p>这一页会自己刷新,你可以先去忙别的。</p>
-  <p class="hint">等很久都没变?回到安装 SOP 第 7 步,<br>到仓库的 Actions 看 Sync Content 有没有跑完。</p>
-</div></body></html>
+  :root {
+    --bg: #0a0d13;
+    --card: #11151d;
+    --card-hi: #151a24;
+    --border: #1d2430;
+    --border-hi: #2c3546;
+    --text: #e8ecf3;
+    --muted: #8a94a6;
+    --faint: #5b6577;
+    --accent: #5ea1ff;
+    --green: #3fd68f;
+    --orange: #f0a33f;
+    --pink: #ff6b9d;
+    --red: #ff5c5c;
+    --fire1: #ff8a3d;
+    --fire2: #ff4d6d;
+    --font: 'Inter', -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+    --disp: 'Space Grotesk', 'Inter', -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scrollbar-color: #232c3b var(--bg); }
+  body { background: var(--bg); color: var(--text); font-family: var(--font);
+    -webkit-font-smoothing: antialiased; }
+  ::selection { background: rgba(94,161,255,.3); }
+  ::-webkit-scrollbar { width: 10px; height: 10px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: #232c3b; border-radius: 8px; }
+  ::-webkit-scrollbar-thumb:hover { background: #2c3546; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+  .ic { width: 14px; height: 14px; stroke: currentColor; stroke-width: 2;
+    stroke-linecap: round; stroke-linejoin: round; fill: none; flex: none; }
+
+  header { position: sticky; top: 0; z-index: 50; background: rgba(10,13,19,.86);
+    backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border); padding: 13px 20px 12px; }
+  .hrow { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; max-width: 1440px; margin: 0 auto; }
+  .brand { display: flex; align-items: center; gap: 10px; margin-right: auto; }
+  .mark { width: 31px; height: 31px; border-radius: 9px; display: grid; place-items: center;
+    background: linear-gradient(135deg, var(--fire1), var(--fire2));
+    box-shadow: 0 4px 16px rgba(255,92,80,.35); }
+  .mark .ic { width: 17px; height: 17px; color: #fff; }
+  h1 { font-family: var(--disp); font-size: 16.5px; font-weight: 700; letter-spacing: .2px; white-space: nowrap; line-height: 1.15; }
+  h1 small { display: block; color: var(--faint); font-family: var(--font); font-weight: 400;
+    font-size: 10.5px; letter-spacing: 0; }
+
+  .search { position: relative; }
+  .search > .ic { position: absolute; left: 11px; top: 50%; transform: translateY(-50%);
+    color: var(--faint); width: 13.5px; pointer-events: none; }
+  input#fSearch { background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 12px 8px 32px; font-size: 13px; font-family: var(--font);
+    width: 200px; transition: border-color .18s, background .18s; }
+  input#fSearch:hover { border-color: var(--border-hi); }
+  input#fSearch:focus { border-color: var(--accent); outline: none; }
+  input#fSearch::placeholder { color: var(--faint); }
+
+  select, .btn { background: var(--card); color: var(--text); border: 1px solid var(--border);
+    border-radius: 10px; padding: 8px 11px; font-size: 13px; font-family: var(--font);
+    cursor: pointer; transition: border-color .18s, background .18s, color .18s;
+    display: inline-flex; align-items: center; gap: 6px; }
+  select:hover, .btn:hover { border-color: var(--border-hi); background: var(--card-hi); }
+  .btn:active { transform: scale(.97); }
+  .btn.on { border-color: var(--accent); color: var(--accent); background: rgba(94,161,255,.08); }
+
+  .tabs { display: flex; gap: 7px; flex-wrap: wrap; max-width: 1440px; margin: 12px auto 0; }
+  .tab { display: inline-flex; align-items: center; gap: 7px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 999px; padding: 6.5px 14px;
+    font-size: 13px; color: var(--muted); cursor: pointer; user-select: none;
+    transition: border-color .18s, background .18s, color .18s, transform .18s; }
+  .tab:hover { border-color: var(--border-hi); color: var(--text); }
+  .tab .cnt { font-family: var(--disp); font-weight: 600; font-size: 11px;
+    background: rgba(255,255,255,.06); padding: 1.5px 7.5px; border-radius: 99px;
+    font-variant-numeric: tabular-nums; }
+  .tab.on { color: var(--text);
+    background: linear-gradient(135deg, rgba(255,138,61,.15), rgba(255,77,109,.15));
+    border-color: rgba(255,120,90,.45); }
+  .tab.on .cnt { background: rgba(255,120,90,.25); }
+  body.dragging .tab.droppable { border-style: dashed; border-color: var(--accent); }
+  .tab.over { background: rgba(94,161,255,.22); color: var(--text); transform: scale(1.07); }
+
+  .chips { display: flex; gap: 6px; flex-wrap: wrap; max-width: 1440px; margin: 9px auto 0; align-items: center; }
+  .chips .lbl { font-size: 12px; color: var(--faint); margin-right: 2px; }
+  .chip2 { display: inline-flex; align-items: center; gap: 5.5px; background: var(--card);
+    border: 1px solid var(--border); border-radius: 999px; padding: 4.5px 12px;
+    font-size: 12px; color: var(--muted); cursor: pointer; user-select: none;
+    transition: border-color .18s, color .18s, background .18s;
+    font-variant-numeric: tabular-nums; }
+  .chip2 .ic { width: 12.5px; height: 12.5px; }
+  .chip2:hover { border-color: var(--border-hi); color: var(--text); }
+  .chip2.on { border-color: rgba(240,163,63,.6); color: var(--orange); background: rgba(240,163,63,.08); }
+
+  main { max-width: 1440px; margin: 22px auto; padding: 0 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(305px, 1fr)); gap: 18px; }
+
+  .card { position: relative; background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden; display: flex; flex-direction: column;
+    transition: transform .22s cubic-bezier(.2,.7,.3,1), border-color .22s, box-shadow .22s;
+    animation: fadeUp .45s cubic-bezier(.2,.7,.3,1) both; }
+  .card:hover { transform: translateY(-3px); border-color: var(--border-hi);
+    box-shadow: 0 12px 32px rgba(0,0,0,.45); }
+  .card.outlier::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--fire1), var(--fire2)); z-index: 2; }
+  .card[draggable] { cursor: grab; }
+  .card.lifting { opacity: .45; }
+  .card.saved { border-color: var(--green); }
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+  .embed { position: relative; width: 100%; aspect-ratio: 4/5; background: #080b10; }
+  .embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+  .embed .ph { position: absolute; inset: 0; display: grid; place-items: center;
+    background: linear-gradient(110deg, #0b0e15 8%, #121826 18%, #0b0e15 33%);
+    background-size: 200% 100%; animation: shimmer 1.5s linear infinite; }
+  .embed .ph .ic { width: 30px; height: 30px; color: #2a3342; stroke-width: 1.6; }
+  @keyframes shimmer { to { background-position-x: -200%; } }
+
+  .meta { padding: 13px 15px 14px; display: flex; flex-direction: column; gap: 9px; }
+  .row1 { display: flex; align-items: center; gap: 7px; font-size: 13px; flex-wrap: wrap; }
+  .handle { color: #3a4456; cursor: grab; display: inline-flex; }
+  .handle .ic { width: 13px; height: 13px; }
+  .who { font-weight: 600; color: var(--accent); text-decoration: none; }
+  .who:hover { text-decoration: underline; }
+  .badge { display: inline-flex; align-items: center; gap: 4px; font-size: 10.5px; font-weight: 500;
+    padding: 2.5px 8px; border-radius: 999px; border: 1px solid var(--border); color: var(--muted); }
+  .badge .ic { width: 10.5px; height: 10.5px; }
+  .badge.bnew { color: var(--pink); border-color: rgba(255,107,157,.45); background: rgba(255,107,157,.07); }
+  .badge.bhorse { color: var(--orange); border-color: rgba(240,163,63,.45); background: rgba(240,163,63,.07); }
+  .badge.bbait { color: var(--accent); border-color: rgba(94,161,255,.4); background: rgba(94,161,255,.07); }
+  .date { margin-left: auto; color: var(--faint); font-size: 11px; font-variant-numeric: tabular-nums; }
+
+  .nums { display: flex; gap: 6px; flex-wrap: wrap; }
+  .num { display: inline-flex; align-items: center; gap: 5px; background: #0c0f16;
+    border: 1px solid var(--border); border-radius: 9px; padding: 5px 9px;
+    font-size: 11px; color: var(--muted); }
+  .num .ic { width: 11.5px; height: 11.5px; }
+  .num b { font-family: var(--disp); color: var(--text); font-size: 12.5px; font-weight: 600;
+    font-variant-numeric: tabular-nums; }
+  .num.hot { border-color: rgba(255,122,77,.35); }
+  .num.hot .ic, .num.hot b { color: #ff7a4d; }
+  .num.x { border-color: rgba(240,163,63,.35); }
+  .num.x .ic, .num.x b { color: var(--orange); }
+  .num.er .ic, .num.er b { color: var(--green); }
+
+  .cap { color: var(--muted); font-size: 12.5px; line-height: 1.55; display: -webkit-box;
+    -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; cursor: pointer; }
+  .cap.open { -webkit-line-clamp: unset; }
+  .cap b { color: var(--text); font-weight: 600; }
+  .ai { border-left: 2px solid var(--orange); background: rgba(240,163,63,.06);
+    padding: 8px 11px; border-radius: 0 10px 10px 0; font-size: 12px; line-height: 1.65;
+    color: var(--muted); }
+  .ai b { color: var(--orange); font-weight: 600; }
+  .mine { border-left: 2px solid var(--green); background: rgba(63,214,143,.06);
+    padding: 8px 11px; border-radius: 0 10px 10px 0; font-size: 12px; line-height: 1.65;
+    color: var(--muted); cursor: pointer; display: -webkit-box; -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical; overflow: hidden; white-space: pre-wrap; }
+  .mine.open { -webkit-line-clamp: unset; }
+  .mine b { color: var(--green); font-weight: 600; }
+
+  .srow { display: flex; align-items: center; gap: 7px; }
+  .srow label { font-size: 12px; color: var(--faint); }
+  .status { flex: 1; padding: 6px 9px; font-size: 12.5px; }
+  .status.s未处理 { color: var(--muted); }
+  .status.s拍摄中 { color: var(--orange); border-color: rgba(240,163,63,.5); }
+  .status.s已处理 { color: var(--green); border-color: rgba(63,214,143,.5); }
+  .status.s跳过 { color: var(--red); border-color: rgba(255,92,92,.5); }
+  .abtn { display: inline-flex; align-items: center; gap: 5px; background: #0c0f16;
+    color: var(--muted); border: 1px solid var(--border); border-radius: 9px;
+    padding: 6px 10px; font-size: 11.5px; font-family: var(--font); cursor: pointer;
+    text-decoration: none; transition: color .18s, border-color .18s, transform .1s; }
+  .abtn .ic { width: 12px; height: 12px; }
+  .abtn:hover { color: var(--accent); border-color: rgba(94,161,255,.5); }
+  .abtn:active { transform: scale(.95); }
+
+  .more { text-align: center; margin: 28px 0 44px; }
+  .more button { background: var(--card); color: var(--accent); border: 1px solid var(--border);
+    border-radius: 12px; padding: 11px 30px; font-size: 14px; font-family: var(--font);
+    cursor: pointer; transition: border-color .18s, background .18s; }
+  .more button:hover { border-color: var(--border-hi); background: var(--card-hi); }
+
+  .empty { color: var(--faint); text-align: center; padding: 70px 0; display: flex;
+    flex-direction: column; align-items: center; gap: 12px; font-size: 14px; }
+  .empty .ic { width: 34px; height: 34px; stroke-width: 1.5; color: #2c3546; }
+
+  footer { color: var(--faint); font-size: 11px; text-align: center; padding: 22px; }
+
+  #toast { position: fixed; bottom: 26px; left: 50%; transform: translateX(-50%) translateY(8px);
+    background: var(--card-hi); border: 1px solid var(--border-hi); border-radius: 11px;
+    padding: 11px 20px; font-size: 13px; display: none; z-index: 99; opacity: 0;
+    box-shadow: 0 12px 32px rgba(0,0,0,.5); transition: opacity .2s, transform .2s; }
+  #toast.show { display: block; opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation: none !important; transition: none !important; }
+  }
+</style>
+</head>
+<body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.29 1.51 4.04 3 5.5l7 7Z"/></symbol>
+  <symbol id="i-msg" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+  <symbol id="i-trend" viewBox="0 0 24 24"><path d="M22 7l-8.5 8.5-5-5L2 17"/><path d="M16 7h6v6"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 2l2.9 6.9 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.5l7.1-.6z"/></symbol>
+  <symbol id="i-magnet" viewBox="0 0 24 24"><path d="m6 15-4-4 6.75-6.77a7.79 7.79 0 0 1 11 11L13 22l-4-4 6.39-6.36a2.14 2.14 0 0 0-3-3L6 15"/><path d="m5 8 4 4"/><path d="m12 15 4 4"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+  <symbol id="i-clip" viewBox="0 0 24 24"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 12h6"/><path d="M9 16h6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><path d="m10 8 6 4-6 4Z"/><rect x="2" y="4" width="20" height="16" rx="3"/></symbol>
+  <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-5-5L5 21"/></symbol>
+  <symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 2 2 7l10 5 10-5-10-5z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></symbol>
+  <symbol id="i-grip" viewBox="0 0 24 24"><circle cx="9" cy="5" r="1"/><circle cx="9" cy="12" r="1"/><circle cx="9" cy="19" r="1"/><circle cx="15" cy="5" r="1"/><circle cx="15" cy="12" r="1"/><circle cx="15" cy="19" r="1"/></symbol>
+  <symbol id="i-pct" viewBox="0 0 24 24"><path d="M19 5 5 19"/><circle cx="6.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/></symbol>
+  <symbol id="i-mic" viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><path d="M12 19v3"/></symbol>
+</svg>
+<header>
+  <div class="hrow">
+    <div class="brand">
+      <div class="mark"><svg class="ic"><use href="#i-flame"/></svg></div>
+      <h1>房Dai笔记本<small id="updated"></small></h1>
+    </div>
+    <div class="search"><svg class="ic"><use href="#i-search"/></svg>
+      <input id="fSearch" placeholder="搜文案 / hashtag / 账号"></div>
+    <select id="fTracker"><option value="">全部 Tracker</option></select>
+    <select id="fComp"><option value="">全部 Competitor</option></select>
+    <select id="fSort">
+      <option value="x">按 爆款倍数 (vs 自家平均)</option>
+      <option value="score">按 Viral Score</option>
+      <option value="er">按 Engagement Rate</option>
+      <option value="comments">按 Comments</option>
+      <option value="likes">按 Likes</option>
+      <option value="date">按 最新日期</option>
+    </select>
+    <button class="btn" id="fVideo"><svg class="ic"><use href="#i-video"/></svg>只看视频</button>
+
+    <a class="btn" href="team.html" target="_top" title="工作台"><svg class="ic"><use href="#i-users"/></svg>工作台</a>
+  </div>
+  <div class="tabs" id="tabs"></div>
+  <div class="chips" id="presets"></div>
+  <div class="chips" id="trends"></div>
+</header>
+<main>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty" style="display:none"><svg class="ic"><use href="#i-search"/></svg>没有符合条件的帖子</div>
+  <div class="more" id="moreWrap" style="display:none"><button id="moreBtn">载入更多</button></div>
+</main>
+<footer>数据来源 Supabase · 每周自动更新 · 状态更改即时同步全团队 · 视频由 Instagram 官方 embed 播放</footer>
+<div id="toast"></div>
+<script id="data" type="application/json">[{"id": "DakwjC-z4aH", "tracker": "房Dai笔记本 竞对", "competitor": "lynnneve.c", "caption": "任何道理 都不如自己摔一跤\n所有的事情都在造就更好的你 😉", "transcript": "走錯啊 走錯就走錯囉人生它不可能擬一波的真確啦很多東西它是這樣子的當你呼情之的去情你永遠都不會知道這條路它是不是你其實錯了也沒有什麼東西要多點的我們都要學會勇敢的去為自己的錯買的不要後悔自己做的任何的決定不要去懷疑自己的眼光因為你如果從來幾次一當之的你你還是會選同樣的路還是會踩同樣的走走我剛開始創業的時候也做過錯的決定也虧過錢也被懷疑過甚至到現在我也可能會做錯的決定可是後來我發現到啊人生它沒有擺走的路永遠都沒有真確的選擇啦你應該做的就是讓選擇變得正確相信你當下的選擇堅定你自己的選擇你現在走的路它就是最好的你就向前看別回國", "brk": "Hook类型: 痛点直击\n结构: 承认试错 → 个人经历 → 核心观点\n为什么火: 用温柔坚定的语气治愈了当代年轻人的决策焦虑\n改编角度: 结合自身创业或做自媒体踩过的坑，输出拒绝内耗的深度鸡汤", "my": "很多创业的朋友一想到资金不够，就觉得自己当初选错了行。\n\n其实很多人以为，只要一开始选对行业、做对生意，后面就不会遇到财务危机。\n\n简单来说，真正让你卡住的不是当初的选择，而是后来面对收入下滑时没有及时处理。\n\n如果你现在正面对现金流吃紧的问题，可以看看这三个方法。\n\n👉 先看看每个月的收入和固定开销还剩多少。\n先算清楚手上的现金还能撑几个月。\n还没拖欠之前，先联系银行问清楚有什么选择。\n早一点处理，可以考虑的选择通常比较多。\n\n👉 了解自己的税务和公司资料是否合格。\n很多企业家因为报税太少，导致银行不批贷款。\n先检查平时的账目和税务记录。\n把资料准备好，后面需要找资金时才不会卡住。\n\n👉 还没到严重的时候，先找专业人士了解债务重组。\n有些老板生意不景气，收入下滑影响到生活。\n找我们了解如何通过贷款来解决目前的困境。\n还没到破产前，先看看有没有别的周转空间。\n\n以前是公司撑不下去了才想办法，现在是发现资金吃紧就先处理。\n\n不过⚠️ 每个人的收入、公司账目和贷款情况都不一样，具体有什么选择还是要看银行的审核。\n\n准备创业或者正在做生意的朋友，可以先检查一下自己的现金流。\n\n好的 没问题 那如果你有什么问题 随时可以PM我\n\n#债务重组 #买房避坑 #房产知识 #马来西亚买房 #马来西亚 #理财 #CashFlow #Commitment #财务规划 #企业贷款", "tags": "", "bait": false, "type": "Video", "likes": 8469, "comments": 22, "er": 167.97, "followers": 5055, "date": "2026-07-09", "url": "https://www.instagram.com/p/DakwjC-z4aH/", "video": true, "ratio": 0, "score": 168.84, "status": "未处理", "x": 0}, {"id": "DfcHsUJvkur", "tracker": "房Dai笔记本 竞对", "competitor": "winter.loan11", "caption": "万圣节🎃玩东西噢这些人\n#万圣节 #贷款 #债务重组", "transcript": "狂歡男女以為警察是MPC茶牌是劇本見到記者還畢業真的是乾臉壞蛋萬聖節Halloween全部人都在玩cosplay你們就跟我來玩真的你想一下啦今天你跟你的朋友cosplay那種怪怪的東西我好像還有看到有人cosplay怎麼躺浪聲了突然走過來幾個穿警察衣服的跟你要IC如果是我啦我的第一個反應肯定是哇這間店的八間搞搞哦還請MPC來辦警察跟我們的IC哦全部人的第一個反應肯定是這樣子的嗎鬼懂你們後面的時候真的爛下生主龍車媽的玩不起哦要錢你找我我幫你想辦法", "brk": "Hook类型: 身份共鸣\n结构: 万圣节玩真的抓捕 → 误以为是剧本 → 现实催收引发众怒\n为什么火: 借节日热点制造虚实反转，直击负债群体被催收的恐惧痛点。\n改编角度: 结合节日或热点事件，讲一个粉丝被催收的真实戏剧化经历。", "my": "🏠 以为只是生意周转不灵，结果差点被债务压垮？！\n\n很多人做生意的时候，觉得暂时资金周转不过来很正常，拖一拖总能过去。\n\n但是过了一段时间，情况可能变得更复杂。\n\n为什么会这样？\n\n因为有些人一开始觉得还能撑，但后来可能因为：\n❌ 税务报太少导致借不到Loan\n❌ 其他Commitment越来越多\n❌ Cash Flow 直接断掉\n\n最后连正常的生意资金都拿不到，甚至陷入财务困境 😨\n\n其实最怕的不是资金不够，而是拖到最后完全没有办法处理。\n\n所以如果你开始觉得有压力：\n👉 先看看每个月的收入和Commitment还剩多少\n👉 先算清楚手上的现金还可以撑几个月\n👉 还没拖欠之前，先了解清楚有什么债务重组的选择\n\n越早处理 → 可以考虑的选择通常比较多 ✅\n拖到资料不过关才来找 → 处理起来会比较难\n\n一句话来说：\n以前是遇到财务困境才想办法，现在是觉得吃力就先做债务重组。\n\n不过⚠️ 每个人的收入、Loan和Commitment都不一样，有什么选择还是要看个人情况和审核。\n\n正在找资金周转的朋友，可以先检查一下自己的Cash Flow 👀\n\n你觉得生意周转最怕遇到什么？🏠💭\n\n#买房避坑 #政策 #房产知识 #买房建议 #马来西亚买房 #马来西亚 #房 #SPA #OTP #新手买房", "tags": "万圣节, 贷款, 债务重组", "bait": false, "type": "Video", "likes": 391, "comments": 5, "er": 54.1, "followers": 732, "date": "2026-11-07", "url": "https://www.instagram.com/p/DfcHsUJvkur/", "video": true, "ratio": 0, "score": 55.46, "status": "未处理", "x": 5.2}, {"id": "DfCVFlquYi6", "tracker": "房Dai笔记本 竞对", "competitor": "winter.loan11", "caption": "真的是做没有\n#贷款 #债务重组", "transcript": "成人網紅出錢見笑助300平銅散舉遭質疑錢不乾淨這個世界就是有很多這種怪人了你叫他出錢他又靜靜別人出錢又講別人的錢不乾淨對我來講職業不分貴賤他又沒有搶沒有偷沒有騙關你屁事你們的身邊你是一定有這樣子的人叫他做東西我不會你自己在做的時候在旁邊又直直點點這種人就是做又不會做狗叫就很厲害要錢你找我我幫你想辦法", "brk": "Hook类型: 痛点直击/群体吐槽\n结构: 现象吐槽（双标怪） → 价值观输出（职业不分贵贱） → 痛点转化（引流贷款）\n为什么火: 用犀利直白的市井语调怒怼“键盘侠”和双标狗，引发观众强烈情绪共鸣。\n改编角度: 结合自媒体同行评判或同行做号的“眼红”现象，痛陈只说不练的现状并顺势推业务。", "my": "想要找钱周转结果被身边人说三道四？！\n\n很多人遇到财务压力时，自己不会处理，还喜欢在旁边说风凉话。\n\n只要你认真找办法解决，别人的闲话真的不用理会。\n\n👉 先看看每个月的收入和 Commitment 还剩多少\n每个月的固定支出和负债是关键，先算清楚才不会越滚越大。\n如果现金流开始吃紧，还没拖欠之前，就要开始找正确的方向。\n\n👉 先算清楚手上的现金还可以撑几个月\n很多人等到完全不能动弹才来紧张，其实时间真的很重要。\n先把手头上的资金状况理清楚，才知道接下来还能支撑多久。\n\n👉 还没拖欠之前，先联系我们问清楚有什么选择\n每个人的收入、贷款和Commitment情况都不一样，处理方式也不同。\n先了解清楚到底有哪些选择，才不会盲目去试错。\n\n【剪辑:这里放案例画面】\n有一个罗里司机顾客，第一次买房时找我们帮忙，后来因为生意不景气收入下滑，想要寻找生意资金周转，最后我们成功帮他贷款到RM100,000。\n\n以前遇到财务压力时，很多人只会自己烦恼，不知道该找谁帮忙。\n现在只要搞懂自己的状况，配合正确的财务规划，其实还有很多选择可以走。\n\n如果你目前也遇到资金周转的问题，随时可以PM我们。\n好的 没问题 那如果你有什么问题 随时可以PM我\n\n#贷款 #债务重组 #房贷 #个人贷款 #马来西亚买房 #理财 #CashFlow #财务规划 #买房避坑 #马来西亚", "tags": "贷款, 债务重组", "bait": false, "type": "Video", "likes": 271, "comments": 0, "er": 37.02, "followers": 732, "date": "2026-10-28", "url": "https://www.instagram.com/p/DfCVFlquYi6/", "video": true, "ratio": 0, "score": 37.02, "status": "未处理", "x": 3.5}, {"id": "Df4YLmph_dE", "tracker": "房Dai笔记本 竞对", "competitor": "winter.loan11", "caption": "戒烟8年..\n#戒烟 #贷款 #债务重组", "transcript": "戒嚴八年存錢買車卻開鎮那一輛車出了致命車貨OK 今天呢我不是在鼓勵大家抽菸是那些一直在教別人不要抽菸的人是要做什麼講什麼抽菸啊會怎樣怎樣抽菸的人呢會走車沒有抽菸的人呢也是會走的嘛抽菸這個東西對我來講是沒有對跟錯的今天你勸別人你也是沒有錯每個人贖解壓力的方式都不一樣的嘛有的人喜歡喝酒有的人喜歡打遊戲也是有的人喜歡飛車今天你可以不喜歡我的生活方式可是你不能一直逼我去跟住你的方式生活嘛人生呢 是自己的健康也是我自己的後果自己可以承擔就可以了要錢你找我我幫你想辦法", "brk": "Hook类型: 反常识\n结构: 戒烟8年买车即出车祸 → 怒怼劝戒烟者 → 引出债务求助\n为什么火: 用极具争议的“戒烟出车祸”反常识开局，强行反驳大众认知制造冲突\n改编角度: 吐槽“听劝却倒霉”的伪常识，反向切入自媒体内容创业者的痛点求助", "my": "很多生意人想要借资金周转却被银行直接拒绝？！\n\n很多人以为只要税报得少就一定借不到钱。\n\n其实不是，真正卡住的原因往往是没有找对适合的贷款方案。\n\n先看看公司平时的流水和进账情况。\n要算清楚每个月的营业额和实际利润。\n还没被银行拒绝太多次之前，先找专业人士看清楚资料。\n这样做可以避免一直交不对的资料，白白浪费时间。\n\n先看看个人的Commitment和名下的负债还有多少。\n要算清楚手上的现金还能支撑公司多久。\n还没拖欠贷款之前，先整理好个人的财务状况。\n越早处理通常可以考虑的选择越多。\n\n先看看手上目前有哪些资产可以用来做规划。\n要算清楚如果通过房贷或者Cash Loan来周转需要多少资金。\n还没陷入财务危机之前，先了解清楚不同的贷款利息。\n房贷的费用是批准金额的4%到6%，个人贷款则是18%到20%。\n\n【剪辑:这里放案例画面】\n有个男顾客以前找我们成功贷款买房子，后来因为生意不景气收入下滑，找我们想办法解决目前的困境，最后我们成功帮他贷款到RM100,000作为资金周转。\n\n以前想要找生意资金只能自己到处跟朋友借。\n用对方法以后，可以通过正规的贷款方案来解决资金周转的问题。\n\n如果你目前也面对生意资金周转的问题，可以先联系我们进行免费的咨询。\n好的 没问题 那如果你有什么问题 随时可以PM我", "tags": "戒烟, 贷款, 债务重组", "bait": false, "type": "Video", "likes": 96, "comments": 1, "er": 13.25, "followers": 732, "date": "2026-11-18", "url": "https://www.instagram.com/p/Df4YLmph_dE/", "video": true, "ratio": 0, "score": 13.52, "status": "未处理", "x": 1.3}, {"id": "DemARojA6p_", "tracker": "房Dai笔记本 竞对", "competitor": "winter.loan11", "caption": "最近很多人要借6000\n#iphone18promax #贷款 #债务重组", "transcript": "最近我的Whatsapp很多人都直接来问可不可以借一个6000前面来一个两个还好后面多几个来问一样的问题我就觉得奇怪为什么都是要借6000过后我就去查了一下我才知道iPhone 18 Pro Max就是6000块这些人才15-16岁都还在读这书就要借一笔钱来买电话如果你是有出来做功了的话这样子还OK来问的全部还在读这书我问他们要讲子还他们也讲他们不懂可能每个月还100块你借6000你一个月还100如果不要算利息的情况下你5年才还得完遇到这种通常我是会跟他们开导一下的多数都还是在读中学的很多东西他们也是不懂就当做个他们聊聊天一下这样子", "brk": "", "my": "", "tags": "iphone18promax, 贷款, 债务重组", "bait": false, "type": "Video", "likes": 41, "comments": 5, "er": 6.28, "followers": 732, "date": "2026-10-17", "url": "https://www.instagram.com/p/DemARojA6p_/", "video": true, "ratio": 0, "score": 7.65, "status": "未处理", "x": 0.7}, {"id": "DgkI3gQNoL_", "tracker": "房Dai笔记本 竞对", "competitor": "winter.loan11", "caption": "JB Spec\n#jb #贷款 #债务重组", "transcript": "", "brk": "", "my": "", "tags": "jb, 贷款, 债务重组", "bait": false, "type": "Video", "likes": 31, "comments": 5, "er": 4.92, "followers": 732, "date": "2026-12-05", "url": "https://www.instagram.com/p/DgkI3gQNoL_/", "video": true, "ratio": 0, "score": 6.28, "status": "未处理", "x": 0.6}, {"id": "DgSHmaWsI3R", "tracker": "房Dai笔记本 竞对", "competitor": "winter.loan11", "caption": "被爱情蒙蔽双眼的大哥\n#贷款 #债务重组 #越南", "transcript": "夜場結識越南女友同居今世現今失竊還招阿隆追債恐嚇啊我先講啊我沒有racist啊只是剛好女主角是越南人而已啊我沒有講越南人女孩子不好喔我也是很想越南的喔有一句老話咧叫陪了夫人又責病女朋友沒有了錢沒有了還要被阿隆追債愛情咧是盲目的這個大哥咧應該是被愛情農畢要雙眼啊壞人是不分國籍的啊我再講一次我沒有racist越南人啊要錢可以找我我幫你想辦法", "brk": "Hook类型: 痛点直击\n结构: 奇闻引子 → 撇清偏见 → 情感讽刺 → 业务转化\n为什么火: 用猎奇的异国情感纠纷与高利贷冲突瞬间抓取眼球，引发吃瓜群众好奇。\n改编角度: 结合自媒体同行踩过的虚假运营坑，顺势植入你的业务解法。", "my": "🏠 想要寻找生意资金周转却借不到 Loan 怎么办？！\n\n很多人以为想要借到资金周转，只要税务报得漂亮、资料准备齐全，银行就会马上批准。\n\n但是真正去申请的时候，情况往往不是这样。\n\n为什么会这样？\n\n因为有些人一开始觉得自己的生意还能撑，但后来可能因为：\n❌ 税务报太少\n❌ 收入下滑\n❌ 资料不符合 Bank 的审核标准\n\n最后资金周转不过来，甚至开始面临债务压力 😨\n\n其实遇到资金周转问题的时候：\n👉 先看看自己手上的税务和个人资料到底卡在哪个部分\n👉 先算清楚每个月需要多少现金流来维持生意\n👉 还没出现严重问题之前，先了解清楚有什么合规的贷款选择\n\n越早处理 → 可以考虑的贷款方案通常比较多 ✅\n拖到资金断裂了再去处理 → 处理起来会比较难\n\n一句话来说：\n以前是遇到财务困境才盲目借钱，现在是发现资金周转吃力就先做债务重组。\n\n不过⚠️ 每个人的生意情况、Loan 和财务背景都不一样，有什么选择还是要看个人资料和 Bank 的审核。\n\n准备申请贷款的朋友，可以先了解一下自己的财务状况 👀\n\n你觉得资金周转最怕遇到什么问题？🏠💭\n\n#买房避坑 #政策 #房产知识 #买房建议 #马来西亚买房 #马来西亚 #房 #SPA #OTP #新手买房", "tags": "贷款, 债务重组, 越南", "bait": false, "type": "Video", "likes": 25, "comments": 0, "er": 3.42, "followers": 732, "date": "2026-11-28", "url": "https://www.instagram.com/p/DgSHmaWsI3R/", "video": true, "ratio": 0, "score": 3.42, "status": "未处理", "x": 0.3}, {"id": "Dfo-hAvyy7d", "tracker": "房Dai笔记本 竞对", "competitor": "emnas_loan", "caption": "90%屋主不知道！Refinance原来有4种玩法🏠#mortgageloan #housingloan #refinancemortgage #refinance #refinanceyourhome", "transcript": "有物資的人注意啦不要一學成就想這賣物資其實還有另外一種玩法就是refinance大家好 我是Amaz今天就來分享Refinance Loom的四種玩法第一種TOP UP LUN比如說你以前買了一家物資是600千現在它的威力去到了900千這樣你就可以把原本600千的貸款跟銀行進行refinance把貸款提高到900千這樣那300千的差價你就可以CASHO拿出來用這樣LUN額貓提高了這樣你的約工當然就跟著提高了第二種比如說你以前買了一家物資是600千這樣你供到現在還剩下300千的LUN額嗎這樣LUN額的話就是可以讓你用原本600千的房貸去跟銀行做重組調整到300千的LUN額嗎這樣你每個月的供期就會跟著減少負擔就變小了囉第三種如果你現在的利息要5%而另外在銀行只需要3.5%這樣你完全可以把房貸搬下去新的銀行別小看這一點點的利息差它不只可以把你剩下好幾萬的利息還能幫你大大縮短工房值的事件第四種比如說你現在有供著車貸房貸信用卡個人貸款等等薪水剛好勉強夠Cover全部的約工買壓力很大有時候會傳不過去這樣通過這個deckom說就是可以把你全部的債務放進去這個房貸裡面用這房貸比較低的利息去還完你全部的債務比如Bossner倫或者信用卡等等因為拉長到整個還款的時差就你每個月整體的供期也會跟著減少所以只要用對老方法物質不只是住的地方也可以幫你做好人生的財務規劃", "brk": "Hook类型: 痛点直击+数字承诺\n结构: 抛出秘籍（4种玩法） → 逐一拆解（加贷/重组/转贷/整合债务） → 总结升华\n为什么火: 击中房贷族的资金焦虑，用干货分类降低理解门槛，提供即时可用的财务解法。\n改编角度: 盘点做自媒体容易踩的4个坑或变现技巧，结合痛点给干货。", "my": "", "tags": "mortgageloan, housingloan, refinancemortgage, refinance, refinanceyourhome", "bait": false, "type": "Video", "likes": 26, "comments": 0, "er": 0.47, "followers": 5542, "date": "2026-11-12", "url": "https://www.instagram.com/p/Dfo-hAvyy7d/", "video": true, "ratio": 0, "score": 0.47, "status": "未处理", "x": 1.6}, {"id": "Dfeqbu0BTJY", "tracker": "房Dai笔记本 竞对", "competitor": "emnas_loan", "caption": "我见过最贵的省钱方式，叫Balance Transfer 🥲 #creditcard #creditcarddebt #balancetransfer #debtconsolidation #creditcardoffers", "transcript": "Balance Transfer不一定是在帮你省钱可能只是换一个地方继续签大家好 我是Amnus很多人做Balance Transfer也会把信用卡的Offsending转过去就等于解决卡在了其实不是Balance Transfer的本质是把你银行A信用卡的Offsending转过去银行B再用分期付款的方式慢慢还比方说你现在有10,000块的卡在银行告诉你做Balance Transfer利息比较低每个月还款压力也比较小听起来是不是呢 划算但你还要看有没有PROCESSING fee要还多久最后总共要还多少钱还有一个很多人最容易犯的错误就是卡在转走过后又继续刷原本的信用卡结果旧的Balance Transfer再还新的卡在又来了就变成再越滚越大了所以Balance Transfer不是不好如果你只是做一次救急而且每个月都能准时换完这样子它绝对是帮你的但如果你发现你几乎每个月都在做Balance Transfer每天在那边算日期 算利息这一家转去哪一家讲真的 你不累没这样子转来转去即时才到尽头如果并跟没有出你换再多加银行你还是欠着一样的钱与其每个月拆东墙不惜墙怎么不要选一个利息更低的轮一次过STARTDOWN它呢想知道讲一次过清掉你的卡在留言CC 我教你", "brk": "Hook类型: 反常识\n结构: 揭秘真相 → 拆解陷阱 → 给出解法\n为什么火: 戳中卡奴痛点，打破低息省钱的认知误区\n改编角度: 结合自身业务，揭露用户常踩的财务盲区并引出咨询", "my": "💳 信用卡卡债一直还不到完，以为做 Balance Transfer 就能解决吗？！\n\n很多人看到银行推出的 Balance Transfer 利息比较低，每个月还款压力也比较小，以为这样就能帮你省钱。\n\n甚至以为把卡债转去另一家银行，就等于把问题彻底解决了。\n\n简单来说，其实不是这样的。\n\n为什么会这样？\n\n因为有些人一开始以为转了就没事，但后来可能因为：\n❌ 没有注意 Processing fee 到底是多少\n❌ 没算清楚最后总共要还多少钱\n❌ 卡债转走过后又继续刷原本的信用卡\n\n最后旧的 Balance Transfer 还没还完，新的卡债又来，结果债务越滚越大。\n\n其实最怕的不是债务多，而是用错方式一直拆东墙补西墙。\n\n所以如果你开始觉得债务有点吃力：\n👉 先看看每个月的收入和 Commitment 还剩多少\n👉 先算清楚手上的现金还可以撑几个月\n👉 还没拖欠之前，先了解清楚到底有哪些选择\n\n越早处理债务 → 可以考虑的选择通常比较多\n拖到欠了好几个月 → 处理起来会比较难\n\n以前是债务压身才想办法，现在是觉得吃力就先处理。\n\n不过⚠️ 每个人的收入、Loan 和 Commitment 都不一样，有什么选择还是要看个人情况和 Bank 的审核。\n\n准备处理债务的朋友，可以先检查一下自己的 Cash Flow 👀\n\n如果有什么问题，随时可以 PM 我。", "tags": "creditcard, creditcarddebt, balancetransfer, debtconsolidation, creditcardoffers", "bait": false, "type": "Video", "likes": 16, "comments": 0, "er": 0.29, "followers": 5542, "date": "2026-11-08", "url": "https://www.instagram.com/p/Dfeqbu0BTJY/", "video": true, "ratio": 0, "score": 0.29, "status": "未处理", "x": 1.0}, {"id": "DgSD2wpR7i3", "tracker": "房Dai笔记本 竞对", "competitor": "emnas_loan", "caption": "你的屋子可能藏着一笔隐藏资金💰#refinancemortgage #refinanceyourhome #refinance #refinanceloans", "transcript": "如果你的物質有供超過五年將這條視頻你一定要看完它你供了這麼久的房子其實裡面可能藏著一筆你還沒有拿出來的大家好 我是Amnes很多人不知道什麼是refinance簡單來說就是用一個全新的房貸去取代你現在的房貸假設你之前的物質已經供了五年以上你的房價可能已經升值了這時候你可以去找銀行這樣多出來的那一部分就是你可以cash out出來的錢像這筆錢可以拿來做什麼呢多數人會拿來整合高利息的債務比如說Shop out的新用卡和個人貸款當然你要拿來結婚 裝修 生孩子孩子大學學費升一左轉都可以但是先不要高興得太早並不是每一點房子都可以做cash out也不是每個人做refinance都一定垮得算我們要先算現在物質的market value去到多少現在貸款的offstanding amount是多少還有加上律師費 股價費等等費用後還值不值得做所以記住能拿到錢不一定適合你做對財務繪畫才是最重要的如果你有工房超過五年想知道自己的物質能掏線多少或者做refinance滑步滑算留言value我幫你check看看", "brk": "Hook类型: 痛点直击 + 利益诱惑\n结构: 抛出房产隐形资金痛点 → 解释Refinance原理与用途 → 风险提示与行动召唤\n为什么火: 精准击中供房超过五年人群的资金周转需求，用“套现隐藏资产”产生强烈的获得感。\n改编角度: 结合自媒体运营的资金痛点，谈如何通过内容变现或副业为自己“套现”隐形收益。", "my": "🏠 房子供了超过五年，里面可能藏着一笔你还不知道的钱？！\n\n很多人以为房子买了解了就是每个月供期，供久了就只是慢慢还债。\n\n其实很多人不知道，如果房子供了超过五年，情况可能不一样了。\n\n为什么会这样？\n\n因为有些人的房屋市价可能已经涨了，或者贷款已经还了一部分。\n\n最后中间就会多出一截空间，甚至可以拿出一笔现金 😨\n\n其实最怕的不是屋子没有价值，而是不知道怎么用。\n\n所以如果你开始需要资金：\n👉 先看看屋子现在的市价大概是多少\n👉 先算清楚目前还欠银行多少钱\n👉 还没决定之前，先联系我们问清楚能不能做\n\n越早处理贷款 → 可以考虑的选择通常比较多 ✅\n拖到资金卡住才来想办法 → 处理起来会比较难\n\n一句话来说：\n以前是供了就算了，现在是懂得看情况把资金拿出来用。\n\n不过⚠️ 每个人的屋子情况、Loan 额度和 Bank 的审核都不一样，能不能做还是要看个人条件。\n\n正在供房的朋友，可以先检查一下屋子的情况 👀\n\n【剪辑:这里放案例画面】\n\n以前有个罗里司机顾客，几年前买屋子后生意遇到不景气。\n最后找我们帮忙做贷款，成功借到 RM100,000 作为资金周转。\n\n如果你也想了解自己的屋子能拿多少出来，随时可以 PM 我 🏠💭", "tags": "refinancemortgage, refinanceyourhome, refinance, refinanceloans", "bait": false, "type": "Video", "likes": 11, "comments": 0, "er": 0.2, "followers": 5542, "date": "2026-11-28", "url": "https://www.instagram.com/p/DgSD2wpR7i3/", "video": true, "ratio": 0, "score": 0.2, "status": "未处理", "x": 0.7}]</script>
+<script>
+const DATA = JSON.parse(document.getElementById('data').textContent);
+const SUPA = 'https://wehdxjtqwauuhdhnvrss.supabase.co';
+const ANON = 'sb_publishable_8v_gQlGEyQp43xUB7qBa1w_o8MhDV_8';
+const STATUSES = ["未处理", "拍摄中", "已处理", "跳过"];
+document.getElementById('updated').textContent = '更新于 2026-12-09 18:07 (GMT+8)';
+const PAGE = 48;
+let shown = PAGE;
+let videoOnly = false;
+let curTab = '全部';
+
+const $ = id => document.getElementById(id);
+const fmt = n => n >= 1e6 ? (n/1e6).toFixed(1)+'M' : n >= 1e3 ? (n/1e3).toFixed(1)+'K' : String(n);
+const getKey = () => ANON;  // anon key is baked in — safe, can only change status
+const I = n => '<svg class="ic"><use href="#i-' + n + '"/></svg>';
+const esc = s => String(s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const byRec = {}; DATA.forEach(d => byRec[d.id] = d);
+const TRENDS = [["贷款", 3], ["债务重组", 3]];
+DATA.forEach(d => {
+  d.days = d.date ? Math.max(0, Math.floor((Date.now() - new Date(d.date + 'T00:00:00')) / 864e5)) : null;
+  d.horse = d.followers > 0 && d.followers < 50000 && ((d.x || 0) >= 2 || d.score >= 10);
+});
+const PRESETS = [
+  { k: 'px', icon: 'trend', label: '真爆款 ×2+', f: d => (d.x || 0) >= 2 },
+  { k: 'pn', icon: 'star', label: '近7天', f: d => d.days !== null && d.days <= 7 },
+  { k: 'ph', icon: 'zap', label: '黑马', f: d => d.horse },
+  { k: 'pb', icon: 'magnet', label: '引流帖', f: d => d.bait },
+];
+const presetOn = {};
+
+function toast(msg, ok) {
+  const t = $('toast'); t.textContent = msg; t.classList.add('show');
+  t.style.borderColor = ok ? 'var(--green)' : 'var(--red)';
+  clearTimeout(t._h); t._h = setTimeout(() => t.classList.remove('show'), 2600);
+}
+
+// filters
+const comps = [...new Set(DATA.map(d => d.competitor))].sort();
+comps.forEach(c => { const o = document.createElement('option'); o.value = c; o.textContent = '@'+c; $('fComp').appendChild(o); });
+[...new Set(DATA.map(d => d.tracker))].forEach(t => { const o = document.createElement('option'); o.value = t; o.textContent = t; $('fTracker').appendChild(o); });
+
+function matchQ(d) {
+  const q = ($('fSearch').value || '').trim().toLowerCase();
+  return !q || (d.caption + ' ' + (d.tags || '') + ' ' + (d.transcript || '') + ' ' + (d.brk || '') + ' ' + d.competitor).toLowerCase().includes(q);
+}
+
+function basePool() {
+  const t = $('fTracker').value, c = $('fComp').value;
+  return DATA.filter(d => (!t || d.tracker === t) && (!c || d.competitor === c) && (!videoOnly || d.video)
+    && matchQ(d) && PRESETS.every(p => !presetOn[p.k] || p.f(d)));
+}
+
+function filtered() {
+  const s = $('fSort').value;
+  let arr = basePool().filter(d => curTab === '全部' || d.status === curTab);
+  const key = { score:'score', er:'er', comments:'comments', likes:'likes', x:'x' }[s];
+  if (s === 'date') arr.sort((a,b) => (b.date||'').localeCompare(a.date||''));
+  else arr.sort((a,b) => (b[key]||0) - (a[key]||0));
+  return arr;
+}
+
+let dragRec = null;
+
+function renderTabs() {
+  const pool = basePool();
+  const counts = { '全部': pool.length };
+  STATUSES.forEach(s => counts[s] = pool.filter(d => d.status === s).length);
+  $('tabs').innerHTML = '';
+  ['全部', ...STATUSES].forEach(name => {
+    const el = document.createElement('div');
+    el.className = 'tab' + (curTab === name ? ' on' : '') + (name !== '全部' ? ' droppable' : '');
+    el.innerHTML = esc(name) + ' <span class="cnt">' + counts[name] + '</span>';
+    el.onclick = () => { curTab = name; shown = PAGE; render(); };
+    if (name !== '全部') {
+      el.ondragover = e => { if (dragRec) { e.preventDefault(); el.classList.add('over'); } };
+      el.ondragleave = () => el.classList.remove('over');
+      el.ondrop = e => {
+        e.preventDefault(); el.classList.remove('over');
+        const d = byRec[dragRec]; dragRec = null;
+        if (d && d.status !== name) setStatus(d, name);
+      };
+    }
+    $('tabs').appendChild(el);
+  });
+}
+
+const io = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      const el = e.target, pid = el.dataset.pid;
+      if (!el.querySelector('iframe')) {
+        const f = document.createElement('iframe');
+        f.src = 'https://www.instagram.com/p/' + pid + '/embed/';
+        f.loading = 'lazy'; f.allow = 'autoplay; encrypted-media';
+        el.appendChild(f);
+      }
+      io.unobserve(el);
+    }
+  });
+}, { rootMargin: '400px' });
+
+async function setStatus(d, val) {
+  try {
+    const r = await fetch(SUPA + '/rest/v1/posts?post_id=eq.' + encodeURIComponent(d.id), {
+      method: 'PATCH',
+      headers: { 'apikey': ANON, 'Content-Type': 'application/json', 'Prefer': 'return=minimal' },
+      body: JSON.stringify({ status: val })
+    });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    d.status = val;
+    cacheStatus(d.id, val);
+    toast('✓ @' + d.competitor + ' 已移到「' + val + '」', true);
+  } catch (e) {
+    toast('更新失败: ' + e.message + (String(e.message).includes('401') || String(e.message).includes('403') ? ' — 密钥无效?' : ''), false);
+  }
+  render();
+}
+
+function card(d, idx) {
+  const el = document.createElement('div');
+  el.className = 'card' + ((d.x || 0) >= 2 ? ' outlier' : '');
+  el.style.animationDelay = Math.min(idx % PAGE, 14) * 30 + 'ms';
+  el.draggable = true;
+  el.ondragstart = e => {
+    dragRec = d.id;
+    e.dataTransfer.effectAllowed = 'move';
+    el.classList.add('lifting');
+    document.body.classList.add('dragging');
+  };
+  el.ondragend = () => {
+    el.classList.remove('lifting');
+    document.body.classList.remove('dragging');
+    dragRec = null;
+  };
+  const typeIcon = d.video ? 'video' : (d.type === 'Carousel' ? 'layers' : 'image');
+  const days = d.days, horse = d.horse;
+  const ago = days === null ? '' : (days === 0 ? '今天' : days + '天前');
+  const lines = (d.caption || '').split('\n').map(l => l.trim()).filter(Boolean);
+  const hook = lines[0] || '';
+  const tr = (d.transcript && d.transcript !== '(转录失败)' && d.transcript !== '(无口播内容)') ? d.transcript : '';
+  el.innerHTML = `
+    <div class="embed" data-pid="${d.id}"><div class="ph"><svg class="ic"><use href="#i-${typeIcon}"/></svg></div></div>
+    <div class="meta">
+      <div class="row1">
+        <span class="handle" title="拖到上方 tab 即可归类">${I('grip')}</span>
+        <a class="who" href="https://www.instagram.com/${d.competitor}/" target="_blank">@${d.competitor}</a>
+        <span class="badge">${d.type || '-'}</span>
+        ${days !== null && days <= 7 ? '<span class="badge bnew">' + I('star') + '新帖</span>' : ''}
+        ${horse ? '<span class="badge bhorse">' + I('zap') + '黑马</span>' : ''}
+        ${d.bait ? '<span class="badge bbait" title="「留言XX」引流打法 — 评论被引流放大,漏斗设计值得学">' + I('magnet') + '引流</span>' : ''}
+        <span class="date" title="${d.date || ''}">${ago}</span>
+      </div>
+      <div class="nums">
+        <span class="num hot" title="Viral Score">${I('flame')}<b>${d.score}</b></span>
+        ${(d.x || 0) >= 2 ? '<span class="num x" title="是自家平均热度的多少倍">' + I('trend') + '<b>×' + d.x + '</b></span>' : ''}
+        <span class="num er" title="Engagement Rate">${I('pct')}<b>${d.er}%</b></span>
+        <span class="num" title="Likes">${I('heart')}<b>${d.likes > 0 ? fmt(d.likes) : '隐藏'}</b></span>
+        <span class="num" title="Comments">${I('msg')}<b>${fmt(d.comments)}</b></span>
+        <span class="num" title="Followers">${I('users')}<b>${fmt(d.followers)}</b></span>
+      </div>
+      <div class="cap" onclick="this.classList.toggle('open')"></div>
+      ${d.brk ? '<div class="ai" onclick="this.classList.toggle(&quot;open&quot;)"></div>' : ''}
+      ${d.my ? '<div class="mine" onclick="this.classList.toggle(&quot;open&quot;)"></div>' : ''}
+      <div class="srow"><label>状态</label><select class="status btn s${d.status}"></select>
+        <button class="abtn copy" title="复制完整文案">${I('copy')}文案</button>
+        ${tr ? '<button class="abtn mic" title="复制视频口播逐字稿">' + I('mic') + '口播</button>' : ''}
+        ${d.my ? '<button class="abtn minec" title="复制我的改写口播稿(可直接拍)">' + I('mic') + '我的稿</button>' : ''}
+        <button class="abtn brief" title="复制拍摄 Brief(数据+Hook+AI拆解+我的稿+口播稿+文案)">${I('clip')}Brief</button>
+        <a class="abtn" href="${d.url}" target="_blank" title="打开 Instagram 原帖">${I('ext')}</a></div>
+    </div>`;
+  const capEl = el.querySelector('.cap');
+  const restTxt = lines.slice(1).join('\n');
+  capEl.innerHTML = hook ? '<b>' + esc(hook) + '</b>' + (restTxt ? '<br>' + esc(restTxt).replace(/\n/g, '<br>') : '') : '';
+  const aiEl = el.querySelector('.ai');
+  if (aiEl) aiEl.innerHTML = '<b>💡 AI 拆解</b><br>' + esc(d.brk).split(String.fromCharCode(10)).join('<br>');
+  const myEl = el.querySelector('.mine');
+  if (myEl) myEl.innerHTML = '<b>🎬 我的版本(可直接拍)</b><br>' + esc(d.my).split(String.fromCharCode(10)).join('<br>');
+  const sel = el.querySelector('.status');
+  STATUSES.forEach(s => { const o = document.createElement('option'); o.value = s; o.textContent = s; sel.appendChild(o); });
+  sel.value = d.status;
+  sel.onchange = () => setStatus(d, sel.value);
+  el.querySelector('.copy').onclick = () =>
+    navigator.clipboard.writeText(d.caption || '').then(() => toast('✓ 文案已复制', true));
+  const micBtn = el.querySelector('.mic');
+  if (micBtn) micBtn.onclick = () =>
+    navigator.clipboard.writeText(tr).then(() => toast('✓ 口播稿已复制', true));
+  const mineBtn = el.querySelector('.minec');
+  if (mineBtn) mineBtn.onclick = () =>
+    navigator.clipboard.writeText(d.my).then(() => toast('✓ 我的改写稿已复制', true));
+  el.querySelector('.brief').onclick = () => {
+    const NL = String.fromCharCode(10);
+    const parts = ['🎬 爆款参考 @' + d.competitor + ((d.x || 0) >= 2 ? '(自家平均 ×' + d.x + ')' : ''),
+      '📊 🔥' + d.score + ' | ER ' + d.er + '% | ❤️ ' + (d.likes > 0 ? fmt(d.likes) : '隐藏') +
+      ' | 💬 ' + fmt(d.comments) + ' | 👥 ' + fmt(d.followers) + (ago ? ' | ' + ago : ''),
+      '🔗 ' + d.url, '✍️ Hook: ' + hook];
+    if (d.brk) parts.push('——— AI 拆解 ———', d.brk);
+    if (d.my) parts.push('——— 我的版本(可直接拍)———', d.my);
+    if (tr) parts.push('——— 竞对原口播稿 ———', tr);
+    parts.push('——— 完整文案 ———', d.caption || '');
+    navigator.clipboard.writeText(parts.join(NL)).then(() => toast('✓ Brief 已复制,可直接发给拍摄/剪辑', true));
+  };
+  io.observe(el.querySelector('.embed'));
+  return el;
+}
+
+function render() {
+  renderTabs();
+  const arr = filtered();
+  const grid = $('grid'); grid.innerHTML = '';
+  arr.slice(0, shown).forEach((d, i) => grid.appendChild(card(d, i)));
+  $('empty').style.display = arr.length ? 'none' : '';
+  $('moreWrap').style.display = arr.length > shown ? '' : 'none';
+}
+
+
+function applyStatusCache() {
+  try {
+    const c = JSON.parse(localStorage.getItem('st_cache') || '{}');
+    Object.keys(c).forEach(rid => { const d = byRec[rid]; if (d) d.status = c[rid]; });
+  } catch (e) {}
+}
+
+function cacheStatus(rid, val) {
+  try {
+    const c = JSON.parse(localStorage.getItem('st_cache') || '{}');
+    c[rid] = val; localStorage.setItem('st_cache', JSON.stringify(c));
+  } catch (e) {}
+}
+
+// live status refresh (so weekly-baked page shows current statuses)
+async function refreshStatuses() {
+  applyStatusCache(); render();  // last-known statuses first
+  if (Date.now() - (+localStorage.getItem('st_ts') || 0) < 600000) return;  // 10-min throttle
+  localStorage.setItem('st_ts', String(Date.now()));
+  const fresh = {};
+  try {
+    const r = await fetch(SUPA + '/rest/v1/posts?select=post_id,status', { headers: { 'apikey': ANON } });
+    if (!r.ok) return;
+    (await r.json()).forEach(row => {
+      const d = byRec[row.post_id];
+      if (d) d.status = row.status || '未处理';
+      if (row.status && row.status !== '未处理') fresh[row.post_id] = row.status;
+    });
+    localStorage.setItem('st_cache', JSON.stringify(fresh));
+    render();
+  } catch (e) {}
+}
+
+['fTracker','fComp','fSort'].forEach(id => $(id).onchange = () => { shown = PAGE; render(); });
+$('fSearch').oninput = () => { shown = PAGE; render(); };
+$('fVideo').onclick = () => { videoOnly = !videoOnly; $('fVideo').classList.toggle('on', videoOnly); shown = PAGE; render(); };
+$('moreBtn').onclick = () => { shown += PAGE; render(); };
+
+// preset quick filters
+$('presets').innerHTML = '<span class="lbl">快筛</span>';
+PRESETS.forEach(p => {
+  const c = document.createElement('span'); c.className = 'chip2';
+  c.innerHTML = I(p.icon) + esc(p.label);
+  c.onclick = () => { presetOn[p.k] = !presetOn[p.k]; c.classList.toggle('on', presetOn[p.k]); shown = PAGE; render(); };
+  $('presets').appendChild(c);
+});
+
+// trending hashtags among outlier posts
+if (TRENDS.length) {
+  $('trends').innerHTML = '<span class="lbl">爆款热词</span>';
+  TRENDS.forEach(([tag, n]) => {
+    const c = document.createElement('span'); c.className = 'chip2';
+    c.textContent = '#' + tag + ' ' + n;
+    c.onclick = () => { $('fSearch').value = $('fSearch').value === tag ? '' : tag; shown = PAGE; render(); };
+    $('trends').appendChild(c);
+  });
+} else { $('trends').style.display = 'none'; }
+
+render();
+refreshStatuses();
+</script>
+</body>
+</html>
