@@ -4,7 +4,7 @@ name: Rewrite To My Voice
 # 什么时候来点:改了 brand_voice.md(换语气/人设),想把已经生成的稿子整批重刷。
 on:
   schedule:
-    - cron: "0 1 * * *"
+    - cron: "30 1 * * *"
   workflow_dispatch:
     inputs:
       rewrite_all:
