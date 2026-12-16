@@ -3,6 +3,8 @@ name: Rewrite To My Voice
 # 手动重跑「我的稿」。平时不用点 —— 每周 Analyze Posts 跑完会自动补新帖。
 # 什么时候来点:改了 brand_voice.md(换语气/人设),想把已经生成的稿子整批重刷。
 on:
+  schedule:
+    - cron: "0 1 * * *"
   workflow_dispatch:
     inputs:
       rewrite_all:
