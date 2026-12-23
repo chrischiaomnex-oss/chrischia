@@ -11,7 +11,7 @@
 - **GitHub**(github.com)— 免费,存代码 + 每周自动运行
 - **Supabase**(supabase.com)— 免费,数据库。注册时选 *Continue with GitHub* 最快
 - **Google AI Studio**(aistudio.google.com)— 免费,用 Google 账号登录就行。给 AI 拆解 + 我的稿用的 Gemini 钥匙
-- **Apify**(apify.com)— 唯一收费,约 $5/月,负责抓 IG
+- **Apify**(apify.com)—负责抓 IG;费用随用量变化,请以 Apify Usage 页面的用量为准
 
 ---
 
