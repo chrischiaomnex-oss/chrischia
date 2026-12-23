@@ -2,8 +2,8 @@ name: Sync Content
 
 on:
   schedule:
-    # 默认:每周一 11:00 大马时间(UTC 03:00)。想改时间就编辑这一行的 cron。
-    - cron: "0 1 * * *"
+    # 每周一上午 9:17 大马时间。避开整点，减少 GitHub Actions 排队延迟。
+    - cron: "17 1 * * 1"
   workflow_dispatch:
 
 jobs:
@@ -20,4 +20,13 @@ jobs:
           APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          MIN_ER: ${{ vars.MIN_ER || '0.02' }}
+          MIN_COMMENTS: ${{ vars.MIN_COMMENTS || '15' }}
+          MIN_ENGAGE: ${{ vars.MIN_ENGAGE || '20' }}
+          OUTLIER_X: ${{ vars.OUTLIER_X || '1.5' }}
+          TOP_N_PER_COMP: ${{ vars.TOP_N_PER_COMP || '3' }}
+          MAX_PER_COMP: ${{ vars.MAX_PER_COMP || '15' }}
+          DAYS_BACK: ${{ vars.DAYS_BACK || '14' }}
+          RESULTS_LIMIT: ${{ vars.RESULTS_LIMIT || '20' }}
+          MAX_ROWS: ${{ vars.MAX_ROWS || '2500' }}
         run: python sync_content.py
