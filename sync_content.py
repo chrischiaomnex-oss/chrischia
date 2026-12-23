@@ -29,8 +29,8 @@ Env (required): TRACKER ("IG" or "AI"), APIFY_TOKEN, SUPABASE_URL,
                 SUPABASE_SERVICE_ROLE_KEY
 Env (tuning, all optional -- set as GitHub Actions *Variables*):
      MIN_ER (0.02)  MIN_COMMENTS (15)  MIN_ENGAGE (20)  OUTLIER_X (1.5)
-     TOP_N_PER_COMP (3)  MAX_PER_COMP (15)  DAYS_BACK (60)
-     RESULTS_LIMIT (50)  MAX_ROWS (2500)
+     TOP_N_PER_COMP (3)  MAX_PER_COMP (15)  DAYS_BACK (14)
+     RESULTS_LIMIT (20)  MAX_ROWS (2500)
 """
 
 import json
@@ -73,14 +73,25 @@ OUTLIER_X      = _envf("OUTLIER_X", 1.5)      # x the account's own median
 TOP_N_PER_COMP = _envi("TOP_N_PER_COMP", 3)   # always keep each account's best N
 MAX_PER_COMP   = _envi("MAX_PER_COMP", 15)    # cap per account, so one big
                                               # account cannot flood the board
-DAYS_BACK      = _envi("DAYS_BACK", 60)       # lookback window (free volume)
-RESULTS_LIMIT  = _envi("RESULTS_LIMIT", 50)   # posts scraped per account (costs $)
+DAYS_BACK      = _envi("DAYS_BACK", 14)       # lookback window
+RESULTS_LIMIT  = _envi("RESULTS_LIMIT", 20)   # max posts scraped per account
 MAX_ROWS       = _envi("MAX_ROWS", 2500)      # dashboard payload cap
 
 
 # ---------------------------------------------------------------------------
 # HTTP helpers
 # ---------------------------------------------------------------------------
+
+
+def _redact_url(url):
+    parts = urllib.parse.urlsplit(url)
+    query = [
+        (key, "[REDACTED]" if key.lower() in {"token", "apikey", "api_key", "access_token"} else value)
+        for key, value in urllib.parse.parse_qsl(parts.query, keep_blank_values=True)
+    ]
+    return urllib.parse.urlunsplit((
+        parts.scheme, parts.netloc, parts.path, urllib.parse.urlencode(query), parts.fragment
+    ))
 
 
 def _request(url, method="GET", data=None, headers=None, timeout=60):
@@ -98,7 +109,7 @@ def _request(url, method="GET", data=None, headers=None, timeout=60):
             except (json.JSONDecodeError, ValueError):
                 return raw
     except urllib.error.HTTPError as exc:
-        print(f"  HTTP {exc.code} for {method} {url[:100]}")
+        print(f"  HTTP {exc.code} for {method} {_redact_url(url)[:100]}")
         print(f"  Response: {exc.read().decode('utf-8', errors='replace')[:400]}")
         raise
 
