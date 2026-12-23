@@ -122,11 +122,11 @@ Supabase 左下角 **Settings → API Keys**,复制三样(先放记事本):
 
 ## 装好之后
 
-- 📅 每周一自动更新(想改时间:编辑 `.github/workflows/sync.yml` 里的 cron 那行)
+- 📅 每周一大马时间上午 9:17 自动更新(GitHub Actions 可能会稍有延迟)
 - 🎬 每张卡片有 **我的稿** 按钮:AI 已经把这条爆款改写成**你的语气**的口播稿,点一下复制就能拍(怎么调语气见下面)
 - ➕ 加/停竞对:Supabase → Table Editor → `competitors` 表加一行(active 打勾)或取消勾
 - 🤖 系统每周自动推荐相关账号进 competitors(active 未勾),觉得好就勾
-- 💰 费用:Apify 免费方案每月自带 $5 额度(不用绑卡),7 个竞对实测约 $1.1/月,一般用不完
+- 💰 Apify 费用取决于抓取量;在 Apify 的 Usage 页面查看用量。达到月度 hard limit 后,抓取会失败并返回 403
 
 ## 🎬 我的稿:把爆款改写成你的口播稿(不用改代码)
 
@@ -158,7 +158,7 @@ Supabase 左下角 **Settings → API Keys**,复制三样(先放记事本):
 
 ## 内容太少怎么调(不用改代码)
 
-系统**已经**把每个竞对最近 60 天的 50 条帖子全抓下来了——Apify 的钱早就花了,只是大部分在入库前被筛掉。所以**放宽门槛完全不额外花钱**。
+默认每周抓取每个竞对最近 14 天、最多 20 条帖子。Apify 会先执行抓取,再按互动门槛筛选入库;降低筛选门槛不会减少已经发生的抓取量。想减少 Apify 用量,可减少竞对数量、每次抓取条数或运行频率。
 
 判定规则(满足**任意一条**就入库,不是全部满足):
 
@@ -166,7 +166,7 @@ Supabase 左下角 **Settings → API Keys**,复制三样(先放记事本):
 2. 评论数 ≥ `MIN_COMMENTS`
 3. 互动数 ≥ `OUTLIER_X` × **该账号自己的中位互动**(所以 1000 粉的小号跟自己比,不跟 50 万粉的比)
 
-另外每个账号**保底** `TOP_N_PER_COMP` 条、**封顶** `MAX_PER_COMP` 条,避免一个大号刷屏。
+另外每个账号**保底** `TOP_N_PER_COMP` 条、**封顶** `MAX_PER_COMP` 条,避免一个大号刷屏。这些筛选项影响入库结果,不会改变 Apify 已经抓取的帖子数。
 
 想要更多内容,到**你的仓库** → Settings → Secrets and variables → Actions → **Variables** 分页,New repository variable,加你要改的那几个:
 
@@ -178,12 +178,12 @@ Supabase 左下角 **Settings → API Keys**,复制三样(先放记事本):
 | `OUTLIER_X` | `1.5` | `1.2` | 超出自家中位数多少倍算爆 |
 | `TOP_N_PER_COMP` | `3` | `5` | 每个账号保底几条 |
 | `MAX_PER_COMP` | `15` | `25` | 每个账号最多几条 |
-| `DAYS_BACK` | `60` | `90` | 回看多少天(**不额外花钱**) |
-| `RESULTS_LIMIT` | `50` | `80` | 每个账号抓多少条(⚠️ **这个会加钱**) |
+| `DAYS_BACK` | `14` | `30` | 抓取最近多少天的帖子 |
+| `RESULTS_LIMIT` | `20` | `30` | 每个账号最多抓多少条(会增加抓取用量) |
 
-改完到 Actions → Sync Content → Run workflow 重跑即可。
+改完到 Actions → Sync Content → Run workflow 重跑即可。手动运行也会使用这些 Variables。
 
-> 💡 最省钱的三个旋钮是 `MIN_ER`、`MIN_COMMENTS`、`DAYS_BACK`——它们只决定「已经抓到的东西留不留」,不决定「抓多少」。只有 `RESULTS_LIMIT` 会真的加 Apify 账单。
+> 💡 想省 Apify 用量,优先减少 `RESULTS_LIMIT`、竞对数量或运行频率。`DAYS_BACK` 控制时间范围,筛选项(`MIN_ER`、`MIN_COMMENTS`、`MIN_ENGAGE`、`OUTLIER_X`、`TOP_N_PER_COMP`、`MAX_PER_COMP`)主要决定哪些已抓取帖子入库。
 
 > 💡 还是太少?那就是**竞对不够**。到 Supabase → Table Editor → `competitors` 表多加几行。系统每周会自动推荐相关账号(active 未勾),勾上就开始追踪。8–15 个竞对是比较舒服的量。
 
